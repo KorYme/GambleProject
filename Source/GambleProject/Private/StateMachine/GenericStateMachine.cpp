@@ -4,6 +4,7 @@
 #include "StateMachine/GenericStateMachine.h"
 #include "StateMachine/GenericState.h"
 #include "Character/PlayerCharacter.h"
+#include "Engine/Engine.h"
 
 void UGenericStateMachine::Initialize(APlayerCharacter* InCharacter, AGambleProjectPlayerController* InController)
 {
@@ -23,6 +24,10 @@ void UGenericStateMachine::StateMachineTick(float DeltaTime)
 	{
 		CurrentState->StateTick(DeltaTime);
 		CurrentStateTime += DeltaTime;
+		if (IsStateDebugDisplayed && GEngine)
+		{
+			GEngine->AddOnScreenDebugMessage(-1, DeltaTime, FColor::Yellow, GetCurrentStateName());
+		}
 	}
 }
 

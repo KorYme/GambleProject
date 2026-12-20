@@ -37,6 +37,8 @@ public:
 	const UMovementStateMachineData* GetMovementData() const { return MovementData; }
 
 protected:
+	virtual FString GetCurrentStateName() override { return UEnum::GetValueAsString(GetCurrentStateId()); };
+	
 	virtual TMap<uint8, TSubclassOf<UGenericState>> GetAllState() const override;
 	
 	UPROPERTY()
@@ -50,9 +52,6 @@ protected:
 private:
 	UPROPERTY(Config, EditAnywhere, Category = "States")
 	TMap<EMovementStateId, TSubclassOf<UMovementState>> CharacterStateClasses;
-	
-	UPROPERTY(Config, EditAnywhere, Category = "States")
-	bool IsStateDebugDisplayed;
 
 #pragma region INPUTS
 public:	

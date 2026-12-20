@@ -36,10 +36,6 @@ void UMovementStateMachine::ChangeState(EMovementStateId NewStateId)
 
 void UMovementStateMachine::StateMachineTick(float DeltaTime)
 {
-	if (IsStateDebugDisplayed && GEngine)
-	{
-		GEngine->AddOnScreenDebugMessage(-1, DeltaTime, FColor::Yellow, UEnum::GetValueAsString(GetCurrentStateId()));
-	}
 	Super::StateMachineTick(DeltaTime);
 }
 

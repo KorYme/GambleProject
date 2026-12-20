@@ -5,6 +5,7 @@
 
 #include "GambleProject.h"
 #include "Camera/CameraComponent.h"
+#include "Character/MainArmStates/MainArmStateMachine.h"
 #include "Character/MovementStates/MovementStateMachine.h"
 #include "Components/CapsuleComponent.h"
 #include "Controller/GambleProjectPlayerController.h"
@@ -19,6 +20,7 @@ APlayerCharacter::APlayerCharacter()
 	PrimaryActorTick.bCanEverTick = true;
 	
 	MovementStateMachine = CreateDefaultSubobject<UMovementStateMachine>(TEXT("MovementStateMachine"));
+	MainArmStateMachine = CreateDefaultSubobject<UMainArmStateMachine>(TEXT("MainArmStateMachine"));
 	
 	// Create the Camera Component	
 	CameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("First Person Camera"));
@@ -36,18 +38,21 @@ void APlayerCharacter::BeginPlay()
 {
 	PlayerController = Cast<AGambleProjectPlayerController>(GetController());
 	MovementStateMachine->Initialize(this, PlayerController);
+	MainArmStateMachine->Initialize(this, PlayerController);
 	Super::BeginPlay();
 }
 
 void APlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	MovementStateMachine->Deinitiliaze();
+	MainArmStateMachine->Deinitiliaze();
 	Super::EndPlay(EndPlayReason);
 }
 
 void APlayerCharacter::Tick(float DeltaTime)
 {
 	MovementStateMachine->StateMachineTick(DeltaTime);
+	MainArmStateMachine->StateMachineTick(DeltaTime);
 	Super::Tick(DeltaTime);
 }
 

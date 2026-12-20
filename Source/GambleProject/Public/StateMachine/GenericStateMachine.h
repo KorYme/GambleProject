@@ -53,6 +53,11 @@ protected:
 	
 	void InitStates();
 	
+	virtual FString GetCurrentStateName() { return FString::Printf(TEXT("%i"), CurrentStateId); };
+	
 private:
 	float CurrentStateTime;
+	
+	UPROPERTY(Config, EditAnywhere, Category = "States")
+	bool IsStateDebugDisplayed;
 };
