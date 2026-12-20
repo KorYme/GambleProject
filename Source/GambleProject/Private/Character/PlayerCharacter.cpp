@@ -5,8 +5,8 @@
 
 #include "GambleProject.h"
 #include "Camera/CameraComponent.h"
-#include "Character/MainArmStates/MainArmStateMachine.h"
 #include "Character/MovementStates/MovementStateMachine.h"
+#include "Character/MainArmStates/MainArmStateMachine.h"
 #include "Components/CapsuleComponent.h"
 #include "Controller/GambleProjectPlayerController.h"
 #include "Inputs/InputValues.h"

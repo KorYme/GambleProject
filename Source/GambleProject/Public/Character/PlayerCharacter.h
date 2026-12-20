@@ -11,6 +11,7 @@ class UInputComponent;
 class UEnhancedInputComponent;
 class UInputAction;
 class UMovementStateMachine;
+class UMainArmStateMachine;
 class UPlayerInputData;
 class UInputBoolValue;
 class UInputVectorValue;

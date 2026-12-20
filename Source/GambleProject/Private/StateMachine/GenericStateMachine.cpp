@@ -26,7 +26,8 @@ void UGenericStateMachine::StateMachineTick(float DeltaTime)
 		CurrentStateTime += DeltaTime;
 		if (IsStateDebugDisplayed && GEngine)
 		{
-			GEngine->AddOnScreenDebugMessage(-1, DeltaTime, FColor::Yellow, GetCurrentStateName());
+			GEngine->AddOnScreenDebugMessage(DebugInfo.DebugKey, DeltaTime, DebugInfo.DebugColor, 
+				FString::Printf(TEXT(" %s is in state : %s"), *DebugInfo.StateMachineName, *GetCurrentStateName()));
 		}
 	}
 }

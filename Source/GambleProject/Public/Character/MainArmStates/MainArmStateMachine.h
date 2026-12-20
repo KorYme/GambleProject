@@ -9,7 +9,7 @@
 enum class EMainArmStateId : uint8;
 class UMainArmState;
 
-UCLASS(ClassGroup=(Custom), ClassGroup= "State Machine", meta=(BlueprintSpawnableComponent))
+UCLASS(BlueprintType, ClassGroup= "State Machine", meta=(BlueprintSpawnableComponent))
 class GAMBLEPROJECT_API UMainArmStateMachine : public UGenericStateMachine
 {
 	GENERATED_BODY()

@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "StateMachineDebugInfo.h"
 #include "Components/ActorComponent.h"
 #include "GenericStateMachine.generated.h"
 
@@ -58,6 +59,11 @@ protected:
 private:
 	float CurrentStateTime;
 	
-	UPROPERTY(Config, EditAnywhere, Category = "States")
+#pragma region DEBUG
+	UPROPERTY(Config, EditAnywhere, Category = "Debug States")
 	bool IsStateDebugDisplayed;
+	
+	UPROPERTY(Config, EditAnywhere, Category = "Debug States", meta=(EditCondition=IsStateDebugDisplayed))
+	FStateMachineDebugInfo DebugInfo;
+#pragma endregion DEBUG
 };

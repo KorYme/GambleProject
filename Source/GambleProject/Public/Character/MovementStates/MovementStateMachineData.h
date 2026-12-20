@@ -6,6 +6,8 @@
 #include "Engine/DataAsset.h"
 #include "MovementStateMachineData.generated.h"
 
+class UCurveFloat;
+
 UCLASS()
 class GAMBLEPROJECT_API UMovementStateMachineData : public UDataAsset
 {
